@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>점심운동 40분 — 근력·수영 루틴 매니저</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="icon-btn mobile-only"
+          aria-label="타이머 및 캘린더 열기"
+          title="타이머 및 캘린더"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="8"></circle>
+              <path d="M12 9v4l2.5 1.5"></path>
+              <path d="M5 3L2 6"></path>
+              <path d="M22 6l-3-3"></path>
+              <line x1="9" y1="2" x2="15" y2="2"></line>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <h1 class="brand-title">점심운동 40분</h1>
+            <span class="brand-sub">월수금 근력 (앞/뒤 교대) · 화목 수영 (1,000~1,200m)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Date Navigation -->
+      <nav class="date-nav" aria-label="날짜 이동">
+        <button type="button" id="btn-prev-day" class="icon-btn" aria-label="이전 날짜" title="이전 날짜">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="date-display-wrap">
+          <button type="button" id="btn-date-label" class="date-label" title="날짜 선택">
+            <span id="current-date-text">2026년 12월 8일 화요일</span>
+          </button>
+          <input type="date" id="date-picker-input" class="visually-hidden-date" aria-label="날짜 직접 선택" />
+        </div>
+        <button type="button" id="btn-next-day" class="icon-btn" aria-label="다음 날짜" title="다음 날짜">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" id="btn-today" class="pill-btn">오늘</button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="topbar-right">
+        <button type="button" id="btn-open-catalog" class="ghost-btn" title="PDF 전체 운동목록 (46종)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span class="btn-label">PDF 운동목록</span>
+        </button>
+        <button type="button" id="btn-copy-summary" class="ghost-btn" title="오늘 운동 기록 복사">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="btn-label">기록 복사</span>
+        </button>
+        <button type="button" id="btn-theme" class="icon-btn" aria-label="다크 모드 전환" title="테마 전환">
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Weekly Schedule Strip -->
+    <section class="week-strip-wrap" aria-label="주간 점심운동 스케줄">
+      <div class="week-strip-inner">
+        <div class="week-strip-header">
+          <span class="week-strip-title" id="week-range-label">이번 주 스케줄</span>
+          <div class="week-legend">
+            <span class="legend-item"><i class="dot dot-front"></i>근력 앞부분</span>
+            <span class="legend-item"><i class="dot dot-back"></i>근력 뒷부분</span>
+            <span class="legend-item"><i class="dot dot-swim"></i>수영 (화·목)</span>
+          </div>
+        </div>
+        <div id="week-strip" class="week-strip" role="tablist"></div>
+      </div>
+    </section>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Sidebar: 40-Min Timer, Rest Timer, Calendar, Stats -->
+      <aside id="sidebar" class="sidebar" aria-label="타이머 및 운동 캘린더">
+        <div class="sidebar-mobile-header mobile-only">
+          <span>타이머 &amp; 운동 달력</span>
+          <button type="button" id="btn-close-sidebar" class="icon-btn" aria-label="닫기">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 40-Min Lunch Workout Timer -->
+        <section class="side-card timer-card" aria-label="40분 점심운동 타이머">
+          <div class="timer-top">
+            <div>
+              <h2 class="side-title">점심운동 40분 타이머</h2>
+              <span class="timer-sub" id="timer-status-label">목표 시간 40분 이내</span>
+            </div>
+            <span class="timer-limit-badge">MAX 40m</span>
+          </div>
+
+          <div class="timer-display-row">
+            <div class="timer-clock" id="lunch-timer-display">40:00</div>
+            <div class="timer-elapsed" id="lunch-timer-elapsed">경과 00:00</div>
+          </div>
+
+          <div class="timer-bar-track" aria-hidden="true">
+            <div class="timer-bar-fill" id="lunch-timer-bar" style="width: 0%"></div>
+            <div class="timer-bar-mark" title="35분 마무리 권장 시점"></div>
+          </div>
+          <div class="timer-bar-labels">
+            <span>0분</span>
+            <span>35분 마무리</span>
+            <span>40분</span>
+          </div>
+
+          <div class="timer-controls">
+            <button type="button" id="btn-timer-start" class="primary-btn compact">시작</button>
+            <button type="button" id="btn-timer-reset" class="secondary-btn compact">초기화</button>
+            <button type="button" id="btn-timer-apply" class="ghost-btn compact" title="경과 시간을 오늘 소요시간에 반영">시간 기록</button>
+          </div>
+
+          <!-- Rest Timer -->
+          <div class="rest-timer-box">
+            <div class="rest-timer-head">
+              <span class="rest-label">세트 간 휴식 타이머</span>
+              <span class="rest-clock" id="rest-timer-display">대기</span>
+            </div>
+            <div class="rest-presets">
+              <button type="button" class="chip-btn rest-preset" data-sec="20">20초</button>
+              <button type="button" class="chip-btn rest-preset" data-sec="45">45초</button>
+              <button type="button" class="chip-btn rest-preset" data-sec="60">60초</button>
+              <button type="button" class="chip-btn rest-preset" data-sec="75">75초</button>
+              <button type="button" class="chip-btn rest-preset" data-sec="90">90초</button>
+              <button type="button" id="btn-rest-stop" class="chip-btn danger-chip hidden">중지</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weekly / Monthly Stats -->
+        <section class="stats-grid" aria-label="운동 통계">
+          <div class="stat-box">
+            <span class="stat-value" id="stat-week-count">0/5</span>
+            <span class="stat-label">이번 주 달성</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-week-swim">0m</span>
+            <span class="stat-label">주간 수영</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-month-count">0일</span>
+            <span class="stat-label">이번 달 운동</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-value" id="stat-streak">0일</span>
+            <span class="stat-label">평일 연속</span>
+          </div>
+        </section>
+
+        <!-- Monthly Calendar -->
+        <section class="side-card calendar-card">
+          <div class="calendar-header">
+            <button type="button" id="btn-cal-prev" class="icon-btn small" aria-label="이전 달">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <h2 id="calendar-month-label" class="calendar-month-label">2026년 12월</h2>
+            <button type="button" id="btn-cal-next" class="icon-btn small" aria-label="다음 달">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid" role="grid"></div>
+        </section>
+
+        <!-- Backup / Restore -->
+        <div class="backup-bar">
+          <button type="button" id="btn-export-json" class="text-btn">기록 백업(JSON)</button>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <button type="button" id="btn-import-json" class="text-btn">백업 불러오기</button>
+          <input type="file" id="input-import-file" accept="application/json" class="hidden" />
+        </div>
+      </aside>
+
+      <!-- Main Workout Canvas -->
+      <main class="main-canvas" role="main">
+        <!-- Hero Session Summary Card -->
+        <section class="card session-hero" id="session-hero">
+          <div class="hero-top">
+            <div class="hero-badges">
+              <span class="mode-badge" id="hero-mode-badge">근력 · 앞부분</span>
+              <span class="time-badge" id="hero-time-badge">예상 37분 / 40분 이내</span>
+              <span class="status-pill" id="hero-status-pill">진행 전</span>
+            </div>
+            <div class="hero-mode-switch" id="hero-mode-switch">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <div class="hero-titles">
+              <h2 class="hero-title" id="hero-title">근력 · 앞부분 A (전면 루틴 1)</h2>
+              <p class="hero-subtitle" id="hero-subtitle">허벅지 · 가슴 · 어깨 · 이두 · 복근 | RPE 7 (약 3회 여유)</p>
+            </div>
+            <div class="hero-progress-wrap">
+              <div class="hero-progress-meta">
+                <span id="hero-progress-label">완료 현황</span>
+                <strong id="hero-progress-value">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="hero-progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Routine / Preset Selector Row -->
+          <div class="selector-row" id="selector-row"></div>
+        </section>
+
+        <!-- Info Strip: Warmup/Muscle Chips (Strength) or Stroke Breakdown (Swim) -->
+        <section class="card info-strip" id="info-strip"></section>
+
+        <!-- Dynamic Workout Content Container -->
+        <section id="workout-content" class="workout-list"></section>
+
+        <!-- Workout Footer Actions & Daily Log -->
+        <section class="card log-card" id="log-card">
+          <div class="log-card-top">
+            <h3 class="log-title">오늘 운동 마무리 기록</h3>
+            <div class="log-add-actions" id="log-add-actions"></div>
+          </div>
+
+          <div class="log-fields-grid">
+            <div class="field-group">
+              <label for="input-duration" class="field-label">실제 소요 시간 (분)</label>
+              <div class="input-with-unit">
+                <input type="number" id="input-duration" min="1" max="120" placeholder="예: 36" />
+                <span class="unit-tag">분 / 40분 목표</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="select-rpe" class="field-label">체감 강도 (RPE)</label>
+              <select id="select-rpe">
+                <option value="">선택하세요 (권장: RPE 7)</option>
+                <option value="5">RPE 5 — 가볍고 여유로움</option>
+                <option value="6">RPE 6 — 적당히 땀남 (4회 여유)</option>
+                <option value="7">RPE 7 — 목표 강도 (약 3회 여유)</option>
+                <option value="8">RPE 8 — 꽤 힘듦 (2회 여유)</option>
+                <option value="9">RPE 9 — 매우 힘듦 (1회 여유)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="input-memo" class="field-label">운동 메모 (컨디션, 무게 조절, 수영 감각 등)</label>
+            <textarea
+              id="input-memo"
+              rows="3"
+              placeholder="예: 스미스 스쿼트 60kg 안정적, 다음 주 65kg 도전 / 접영 호흡 리듬 좋았음"
+            ></textarea>
+          </div>
+
+          <div class="log-footer-bar">
+            <div class="save-indicator" id="save-indicator">
+              <span class="save-dot"></span>
+              <span id="save-indicator-text">변경사항이 자동 저장됩니다</span>
+            </div>
+            <div class="log-footer-buttons">
+              <button type="button" id="btn-reset-day" class="danger-ghost-btn">오늘 기록 초기화</button>
+              <button type="button" id="btn-complete-day" class="primary-btn">오늘 운동 완료 체크</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal 1: PDF Exercise Catalog (46 exercises) -->
+  <div id="catalog-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="catalog-modal-title">
+    <div class="modal-backdrop" data-close="catalog-modal"></div>
+    <div class="modal-panel modal-large">
+      <div class="modal-header">
+        <div>
+          <h2 id="catalog-modal-title" class="modal-title">주 4일 운동목록 전체 (PDF 46종)</h2>
+          <p class="modal-subtitle" id="catalog-modal-subtitle">
+            앞부분(가슴·복근·허벅지·이두·어깨) / 뒷부분(등·허리·엉덩이·햄스트링)별로 찾아 오늘 루틴에 추가하거나 교체하세요.
+          </p>
+        </div>
+        <button type="button" class="icon-btn" data-close="catalog-modal" aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="catalog-toolbar">
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="catalog-search" placeholder="운동명 또는 부위 검색 (예: 스쿼트, 등, 엉덩이, 복근)..." />
+        </div>
+        <div class="filter-pills" id="catalog-filters">
+          <button type="button" class="filter-pill active" data-filter="all">전체 (46)</button>
+          <button type="button" class="filter-pill" data-filter="front">앞부분</button>
+          <button type="button" class="filter-pill" data-filter="back">뒷부분</button>
+          <button type="button" class="filter-pill" data-filter="day1">DAY 1</button>
+          <button type="button" class="filter-pill" data-filter="day2">DAY 2</button>
+          <button type="button" class="filter-pill" data-filter="day3">DAY 3</button>
+          <button type="button" class="filter-pill" data-filter="day4">DAY 4</button>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Edit YouTube URL -->
+  <div id="yt-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="yt-modal-title">
+    <div class="modal-backdrop" data-close="yt-modal"></div>
+    <div class="modal-panel modal-small">
+      <div class="modal-header">
+        <div>
+          <h2 id="yt-modal-title" class="modal-title">유튜브 자세 영상 링크 설정</h2>
+          <p class="modal-subtitle" id="yt-modal-ex-name">운동 이름</p>
+        </div>
+        <button type="button" class="icon-btn" data-close="yt-modal" aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label for="yt-url-input" class="field-label">유튜브 URL (비워두면 기본 검색 링크 사용)</label>
+        <input type="url" id="yt-url-input" class="text-input" placeholder="https://www.youtube.com/watch?v=..." />
+        <p class="helper-text">
+          자주 보시는 자세 영상 링크를 저장해두면 다음부터 바로 해당 영상으로 열립니다.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="btn-yt-reset" class="text-btn">기본 검색 링크로 복원</button>
+          <button type="button" id="btn-yt-save" class="primary-btn compact">저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Image Preview -->
+  <div id="img-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="운동 동작 예시 이미지">
+    <div class="modal-backdrop" data-close="img-modal"></div>
+    <div class="modal-panel modal-image">
+      <div class="modal-header">
+        <h2 id="img-modal-title" class="modal-title">운동 예시</h2>
+        <button type="button" class="icon-btn" data-close="img-modal" aria-label="닫기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="img-preview-body">
+        <img id="img-modal-src" src="" alt="" />
+        <p id="img-modal-tip" class="img-preview-tip"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
